@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Source Sans 3 Variable", "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", Fraunces, ui-serif, Georgia, serif;
+  --color-limestone: #f3eee4;
+  --color-limestone-deep: #e6dccb;
+  --color-paper: #faf7f1;
+  --color-moss: #2c4634;
+  --color-moss-deep: #1d3126;
+  --color-leaf: #3f5c45;
+  --color-soil: #2a241c;
+  --color-bark: #4a3f32;
+  --color-ink: #241f18;
+  --color-muted: #5c5348;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-limestone);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  text-align: start;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-moss);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 50;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  padding: 0.75rem 1rem;
+  min-height: 48px;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.site-wrap {
+  width: min(1120px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .site-wrap {
+    width: min(1120px, calc(100% - 3.5rem));
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.header-call {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .header-call {
+    display: inline-flex;
+  }
+
+  body {
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 5.75rem;
+  }
+}
+
+.btn-primary {
+  background: var(--color-moss);
+  color: #f7f3eb;
+}
+
+.btn-primary:hover {
+  background: var(--color-moss-deep);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-moss-deep);
+  border-color: var(--color-moss);
+}
+
+.btn-secondary:hover {
+  background: color-mix(in srgb, var(--color-moss) 8%, transparent);
+}
+
+.btn-on-dark {
+  background: var(--color-limestone);
+  color: var(--color-moss-deep);
+}
+
+.btn-on-dark:hover {
+  background: #fff;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-block-end: 1.15rem;
+}
+
+.field label {
+  font-weight: 600;
+  color: var(--color-soil);
+}
+
+.field input,
+.field select,
+.field textarea {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #c9bda9;
+  background: #fff;
+  color: var(--color-ink);
+}
+
+.field textarea {
+  min-height: 8.5rem;
+  resize: vertical;
+}
+
+.field input:user-invalid,
+.field select:user-invalid,
+.field textarea:user-invalid {
+  border-color: #8a3b2a;
+}
+
+.mobile-call-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--color-paper) 92%, transparent);
+  border-top: 1px solid var(--color-limestone-deep);
+}
+
+@media (min-width: 768px) {
+  .mobile-call-bar {
+    display: none;
+  }
+}
